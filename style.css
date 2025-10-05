@@ -1,0 +1,360 @@
+@charset "UTF-8";
+/* --------------------
+   1. Configurações Globais e Reset
+   
+   -------------------- */
+:root {
+    --cor-primaria: #8cacd1;
+    --cor-secundaria: #f2f7fc; 
+    --cor-fundo: #04111f; 
+    --cor-escura: #0e3f6d;
+    --cor-borda: #101011;
+    --cor-agenda-fundo: #284866;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--cor-secundaria);
+    background-color: var(--cor-fundo);
+}
+
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --------------------
+    2. Cabeçalho (Header) e Navegação
+    
+    -------------------- */
+.header {
+    background-color: var(--cor-escura);
+    border-bottom: 3px solid var(--cor-primaria);
+    padding: 15px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.header h1 {
+    font-size: 2em;
+    color: var(--cor-primaria);
+}
+
+.header-nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.header-nav a {
+    text-decoration: none;
+    color: var(--cor-secundaria);
+    font-weight: 600;
+    padding-bottom: 3px;
+    transition: color 0.3s, border-bottom 0.3s;
+}
+
+.header-nav a:hover {
+    color: var(--cor-primaria);
+    border-bottom: 2px solid var(--cor-primaria);
+}
+
+/* --------------------
+    3. Seções e Conteúdo
+    
+    -------------------- */
+section {
+    padding: 40px 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+section:last-child {
+    border-bottom: none;
+}
+
+/* ESTILO PADRÃO DOS TÍTULOS (Sobre, Agenda, Palestrantes, Inscrição) */
+h2 {
+    font-size: 1.8em;
+    color: var(--cor-secundaria);
+    margin-bottom: 20px;
+    /* Padrão de cor e posição da linha lateral (canto esquerdo) */
+    border-left: 5px solid var(--cor-primaria); 
+    padding-left: 10px;
+}
+
+h3, h4 {
+    font-size: 1.4em;
+    color: var(--cor-primaria);
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+/* --------------------
+    4. Agenda
+    -------------------- */
+#agenda {
+    
+    background-color: var(--cor-agenda-fundo); 
+    padding: 40px 20px; 
+    margin: 0 -20px 20px -20px; 
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 0 10px var(--cor-borda);
+    overflow-x: auto;
+    display: block;
+}
+
+th, td {
+    padding: 12px 10px;
+    text-align: left;
+    border: 1px solid var(--cor-escura);
+    vertical-align: middle;
+}
+
+/* Centraliza o conteúdo da segunda coluna (Horário) */
+table tbody tr td:nth-child(2) {
+    text-align: center;
+}
+
+thead th {
+    background-color: var(--cor-fundo);
+    color: var(--cor-primaria);
+    font-weight: bold;
+    border-bottom: 2px solid var(--cor-escura);
+}
+
+
+/* Efeito Hover para linhas normais */
+tbody tr:hover {
+    background-color: var(--cor-escura);
+    transition: background-color 0.2s;
+}
+
+/* Estilo para a linha Workshops (Cor de destaque em todas as colunas) */
+.Workshops td {
+    background-color: var(--cor-primaria) ; 
+    color: var(--cor-escura); 
+}
+
+/* Efeito Hover para a linha Workshops */
+.Workshops:hover td {
+    background-color: var(--cor-secundaria); 
+    transition: background-color 0.2s;
+}
+
+td a:hover:not(.header-nav a) {
+    text-decoration: underline;
+}
+
+/* --------------------
+5. Seção palestrantes
+--------------------*/
+
+.palestrantes-section {
+    padding: 60px 20px;
+    background-color: var(--cor-fundo);
+}
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center;
+    gap: 30px; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.palestrantes-card {
+    background-color: var(--cor-primaria);
+    border: 1px solid var(--cor-secundaria);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 8px var(--cor-primaria);
+    text-align: center;
+    flex: 1 1 280px; 
+    max-width: 350px; 
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; 
+}
+
+.palestrante-foto {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 4px solid var(--cor-escura);
+}
+
+.palestrante-name {
+    color: var(--cor-secundaria);
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+.palestrante-bio {
+    color: var(--cor-borda);
+    line-height: 1.6;
+    font-size: 0.95em;
+}
+
+.palestrantes-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px var(--cor-borda); 
+    background-color: var(--cor-agenda-fundo);
+    
+}
+
+.palestrantes-card:hover .palestrante-foto {
+    border-color: var(--cor-secundaria);
+    transition: border-color 0.3s;
+}
+
+/* --------------------
+    6. Incrição 
+    -------------------- */
+
+/* Estilos para a seção principal do formulário */
+#inscrição {
+    /* Centraliza o formulário */
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    /* Fundo alterado para contraste */
+    background-color: var(--cor-agenda-fundo);
+    /* Sombra corrigida */
+    box-shadow: 0 4px 10px var(--cor-borda);
+    border-radius: 8px;
+}
+
+/* Estiliza os pares de Label e Input/Textarea para ficarem organizados */
+#inscrição label,
+#inscrição input[type="text"],
+#inscrição input[type="email"],
+#inscrição input[type="tel"],
+#inscrição textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/* Estiliza todos os campos de entrada de texto e área de texto */
+#inscrição input[type="text"],
+#inscrição input[type="email"],
+#inscrição input[type="tel"],
+#inscrição textarea {
+    padding: 10px;
+    border: 1px solid var(--cor-secundaria);
+    border-radius: 4px;
+    transition: border-color 0.3s ease-in-out;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+/* Efeito ao focar nos campos */
+#inscrição input:focus,
+#inscrição textarea:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 5px var(--cor-primaria);
+}
+
+/* Estilo específico para a área de texto */
+#inscrição textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Estilo para o botão de envio */
+#inscrição button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    background-color: var(--cor-primaria);
+    color: var(--cor-fundo);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* Efeito ao passar o mouse no botão */
+#inscrição button[type="submit"]:hover {
+    background-color: var(--cor-escura);
+}
+
+/* --------------------
+    7. Rodapé (Footer) 
+    -------------------- */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-escura);
+}
+
+footer strong {
+    color: var(--cor-borda);
+}
+
+/* Estilo do link para fazê-lo funcionar e ser visível */
+footer p a {
+    color: var(--cor-borda);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+footer p a:hover {
+    color: var(--cor-agenda-fundo); 
+    text-decoration: underline;
+}
+
+/* --------------------
+    8. Responsividade (Desktop)
+    
+    -------------------- */
+@media (min-width: 768px) {
+    .header-content {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .header-nav ul {
+        flex-wrap: nowrap;
+    }
+
+    table {
+        /* Desfaz o 'display: block' que foi colocado para responsividade em telas menores */
+        display: table;
+    }
+}
